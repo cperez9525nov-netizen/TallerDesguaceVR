@@ -13,18 +13,6 @@
       "urlVideo": "https://desguacesjuanito.local/videos/desmontaje_alternador.mp4"
     },
     {
-      "numeroSerie": "ALT-BOSCH-0986",
-      "nombre": "Alternador Bosch 14V 140A",
-      "modeloVehiculo": "Seat León / Volkswagen Golf VII 2.0 TDI",
-      "descripcion": "Alternador trifásico con polea libre integrada y regulador multifunción. Comprobado en banco de pruebas con carga estable a 14.2V.",
-      "manipulacion": "Sujetar siempre por la carcasa metálica exterior. Evitar golpes en la polea libre y no apoyar sobre el conector del regulador trasero.",
-      "limpieza": "Limpiar la carcasa exterior con aire comprimido seco y desengrasante dieléctrico. No aplicar agua a presión ni sumergir el bobinado.",
-      "ubicacion": "Nave 1 - Pasillo B - Estantería 4 - Nivel 2",
-      "peligrosidad": false,
-      "rutaImagen": "imagenes/alt_bosch_0986.png",
-      "urlVideo": "https://desguacesjuanito.local/videos/desmontaje_alternador.mp4"
-    },
-    {
       "numeroSerie": "BAT-HV-PRI401",
       "nombre": "Módulo Batería Alta Tensión NiMH",
       "modeloVehiculo": "Toyota Prius / Auris Hybrid (3ª Gen)",
@@ -83,6 +71,30 @@
       "peligrosidad": true,
       "rutaImagen": "imagenes/cmp_den_4472.png",
       "urlVideo": "https://desguacesjuanito.local/videos/sellado_compresor_ac.mp4"
+    },
+    {
+      "numeroSerie": "RAD-VAL-3310",
+      "nombre": "Radiador Refrigeración Motor Valeo",
+      "modeloVehiculo": "Renault Megane III / Scenic III 1.5 dCi",
+      "descripcion": "Radiador principal de aluminio con depósitos laterales de poliamida y racores de acople rápido para circuito de refrigeración.",
+      "manipulacion": "Sujetar siempre por los marcos laterales rígidos sin presionar el panel de aletas de aluminio para evitar deformaciones o fugas. Usar guantes anticorte.",
+      "limpieza": "Soplar las aletas a contracorriente con aire comprimido a baja presión y enjuagar el interior con agua destilada antes de almacenar.",
+      "ubicacion": "Nave 1 - Pasillo B - Estantería 1 - Nivel 2",
+      "peligrosidad": false,
+      "rutaImagen": "imagenes/rad_val_3310.png",
+      "urlVideo": "https://desguacesjuanito.local/videos/revision_radiador.mp4"
+    },
+    {
+      "numeroSerie": "TRB-GRT-8845",
+      "nombre": "Turbocompresor Geometría Variable Garrett",
+      "modeloVehiculo": "Volkswagen Golf VII / Seat León 2.0 TDI",
+      "descripcion": "Turbocompresor refrigerado por aceite con actuador electrónico de álabes variables. Eje de turbina revisado sin holgura axial.",
+      "manipulacion": "Colocar tapones protectores en las tomas de admisión, escape y engrase. No golpear la caracola ni manipular la varilla del actuador.",
+      "limpieza": "Limpiar la carcasa exterior con disolvente dieléctrico sin sumergir el actuador electrónico ni introducir líquidos en la galería de aceite.",
+      "ubicacion": "Nave 1 - Pasillo C - Estantería 4 - Nivel 1",
+      "peligrosidad": true,
+      "rutaImagen": "imagenes/trb_grt_8845.png",
+      "urlVideo": "https://desguacesjuanito.local/videos/verificacion_turbo.mp4"
     }
   ]
 }
