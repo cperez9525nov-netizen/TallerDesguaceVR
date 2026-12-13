@@ -18,4 +18,5 @@ public class PiezaData
     public bool peligrosidad;
     public string rutaImagen;
     public string urlVideo;
+    public string diagnostico;
 }

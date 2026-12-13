@@ -16,63 +16,79 @@ public class FichaPiezaWorldUI : MonoBehaviour
 
     [Header("Pestañas y Contenido")]
     [SerializeField] private Button btnTabDescripcion;
+    [SerializeField] private Button btnTabUbicacion;
+    [SerializeField] private Button btnTabDiagnostico;
     [SerializeField] private TextMeshProUGUI txtContenidoPestana;
 
     private PiezaData _piezaActual;
 
     private void Awake()
     {
-        if (btnTabDescripcion != null)
-        {
-            btnTabDescripcion.onClick.AddListener(() => MostrarPestana(0));
-        }
-
-        MostrarEstadoReposo();
+        MostrarReposo();
     }
 
     private void OnEnable()
     {
         if (mesaDiagnostico != null)
         {
-            mesaDiagnostico.OnPiezaDetectada += CargarFichaPieza;
-            mesaDiagnostico.OnMesaVacia += MostrarEstadoReposo;
+            mesaDiagnostico.OnPiezaDetectada += MostrarDatosPieza;
+            mesaDiagnostico.OnMesaVacia += MostrarReposo;
         }
+
+        btnTabDescripcion?.onClick.AddListener(MostrarTabDescripcion);
+        btnTabUbicacion?.onClick.AddListener(MostrarTabUbicacion);
+        btnTabDiagnostico?.onClick.AddListener(MostrarTabDiagnostico);
     }
 
     private void OnDisable()
     {
         if (mesaDiagnostico != null)
         {
-            mesaDiagnostico.OnPiezaDetectada -= CargarFichaPieza;
-            mesaDiagnostico.OnMesaVacia -= MostrarEstadoReposo;
+            mesaDiagnostico.OnPiezaDetectada -= MostrarDatosPieza;
+            mesaDiagnostico.OnMesaVacia -= MostrarReposo;
         }
+
+        btnTabDescripcion?.onClick.RemoveListener(MostrarTabDescripcion);
+        btnTabUbicacion?.onClick.RemoveListener(MostrarTabUbicacion);
+        btnTabDiagnostico?.onClick.RemoveListener(MostrarTabDiagnostico);
     }
 
-    private void CargarFichaPieza(PiezaData pieza)
-    {
-        _piezaActual = pieza;
-        panelReposo.SetActive(false);
-        panelDatosPieza.SetActive(true);
-        txtNombrePieza.text = pieza.nombre;
-        MostrarPestana(0);
-    }
-
-    private void MostrarPestana(int indice)
-    {
-        if (_piezaActual == null) return;
-
-        switch (indice)
-        {
-            case 0:
-                txtContenidoPestana.text = $"<b>DESCRIPCIÓN TÉCNICA:</b>\n\n{_piezaActual.descripcion}";
-                break;
-        }
-    }
-
-    private void MostrarEstadoReposo()
+    public void MostrarReposo()
     {
         _piezaActual = null;
-        panelDatosPieza.SetActive(false);
-        panelReposo.SetActive(true);
+        if (panelDatosPieza != null) panelDatosPieza.SetActive(false);
+        if (panelReposo != null) panelReposo.SetActive(true);
+    }
+
+    public void MostrarDatosPieza(PiezaData pieza)
+    {
+        _piezaActual = pieza;
+        if (panelReposo != null) panelReposo.SetActive(false);
+        if (panelDatosPieza != null) panelDatosPieza.SetActive(true);
+
+        if (txtNombrePieza != null)
+        {
+            txtNombrePieza.text = $"{pieza.nombre} ({pieza.numeroSerie})";
+        }
+
+        MostrarTabDescripcion();
+    }
+
+    private void MostrarTabDescripcion()
+    {
+        if (_piezaActual == null || txtContenidoPestana == null) return;
+        txtContenidoPestana.text = _piezaActual.descripcion;
+    }
+
+    private void MostrarTabUbicacion()
+    {
+        if (_piezaActual == null || txtContenidoPestana == null) return;
+        txtContenidoPestana.text = $"Ubicación en almacén:\n{_piezaActual.ubicacion}";
+    }
+
+    private void MostrarTabDiagnostico()
+    {
+        if (_piezaActual == null || txtContenidoPestana == null) return;
+        txtContenidoPestana.text = $"Diagnóstico:\n{_piezaActual.diagnostico}";
     }
 }
