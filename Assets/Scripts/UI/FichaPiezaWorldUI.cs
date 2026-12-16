@@ -19,6 +19,8 @@ public class FichaPiezaWorldUI : MonoBehaviour
     [SerializeField] private Button btnTabUbicacion;
     [SerializeField] private Button btnTabDiagnostico;
     [SerializeField] private TextMeshProUGUI txtContenidoPestana;
+    [SerializeField] private Button btnTabManipulacion;
+    [SerializeField] private Button btnTabLimpieza;
 
     private PiezaData _piezaActual;
 
@@ -34,6 +36,11 @@ public class FichaPiezaWorldUI : MonoBehaviour
             mesaDiagnostico.OnPiezaDetectada += MostrarDatosPieza;
             mesaDiagnostico.OnMesaVacia += MostrarReposo;
         }
+        if (btnTabManipulacion != null)
+            btnTabManipulacion.onClick.AddListener(MostrarManipulacion);
+
+        if (btnTabLimpieza != null)
+            btnTabLimpieza.onClick.AddListener(MostrarLimpieza);
 
         btnTabDescripcion?.onClick.AddListener(MostrarTabDescripcion);
         btnTabUbicacion?.onClick.AddListener(MostrarTabUbicacion);
@@ -47,6 +54,11 @@ public class FichaPiezaWorldUI : MonoBehaviour
             mesaDiagnostico.OnPiezaDetectada -= MostrarDatosPieza;
             mesaDiagnostico.OnMesaVacia -= MostrarReposo;
         }
+        if (btnTabManipulacion != null)
+            btnTabManipulacion.onClick.RemoveListener(MostrarManipulacion);
+
+        if (btnTabLimpieza != null)
+            btnTabLimpieza.onClick.RemoveListener(MostrarLimpieza);
 
         btnTabDescripcion?.onClick.RemoveListener(MostrarTabDescripcion);
         btnTabUbicacion?.onClick.RemoveListener(MostrarTabUbicacion);
@@ -91,4 +103,23 @@ public class FichaPiezaWorldUI : MonoBehaviour
         if (_piezaActual == null || txtContenidoPestana == null) return;
         txtContenidoPestana.text = $"Diagnóstico:\n{_piezaActual.diagnostico}";
     }
+    
+    public void MostrarManipulacion()
+    {
+        if (_piezaActual == null || txtContenidoPestana == null) return;
+        txtContenidoPestana.text = string.IsNullOrWhiteSpace(_piezaActual.manipulacion)
+            ? "Sin instrucciones de manipulación registradas."
+            : _piezaActual.manipulacion;
+    }
+
+    public void MostrarLimpieza()
+    {
+        if (_piezaActual == null || txtContenidoPestana == null) return;
+        txtContenidoPestana.text = string.IsNullOrWhiteSpace(_piezaActual.limpieza)
+            ? "Sin instrucciones de limpieza registradas."
+            : _piezaActual.limpieza;
+            
+    }        
+            
+    
 }
